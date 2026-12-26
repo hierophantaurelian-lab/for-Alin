@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Am So Sorry ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand for cute rounded text, Dancing Script for romantic headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    },
+                    colors: {
+                        blush: {
+                            50: '#fff5f7',
+                            100: '#ffe4e9',
+                            200: '#ffc9d4',
+                            300: '#ffa1b6',
+                            400: '#fb6e8e',
+                            500: '#f43f69',
+                        },
+                        roseGold: '#b76e79',
+                        deepRose: '#be123c',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Soft romantic animated background */
+        body {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 50%, #fbd3dd 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Floating ambient background hearts */
+        .bg-heart {
+            position: fixed;
+            color: rgba(244, 63, 105, 0.12);
+            font-size: 2rem;
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatAmbient 15s linear infinite;
+        }
+
+        @keyframes floatAmbient {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Floating heart burst animation on button click */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            font-size: 1.75rem;
+            animation: riseUp 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes riseUp {
+            0% {
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* Heartbeat animation for the main cute icon */
+        .heartbeat {
+            animation: heartbeat 1.8s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.12); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.12); }
+            70% { transform: scale(1); }
+        }
+
+        /* Smooth fade-in for cards and modals */
+        .fade-in-up {
+            animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(25px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Soft button glow and press effect */
+        .btn-romantic {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 20px -6px rgba(244, 63, 105, 0.45);
+        }
+        .btn-romantic:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 25px -6px rgba(190, 18, 60, 0.55);
+        }
+        .btn-romantic:active {
+            transform: translateY(1px) scale(0.97);
+        }
+
+        /* Glassmorphism card styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 40px -15px rgba(183, 110, 121, 0.2);
+        }
+
+        /* Confetti canvas overlay */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body class="text-rose-950 font-sans antialiased flex flex-col items-center justify-center p-4 sm:p-6 md:p-10 relative">
+
+    <!-- Canvas for celebratory heart confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Ambient background floating hearts container -->
+    <div id="ambient-hearts" aria-hidden="true"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto flex flex-col gap-6 sm:gap-8 fade-in-up">
+        
+        <!-- Header & Heartfelt Letter Card -->
+        <section class="glass-card rounded-3xl p-6 sm:p-10 text-center">
+            <!-- Cute animated SVG envelope/heart icon -->
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-blush-100 text-blush-500 mb-4 shadow-inner heartbeat">
+                <svg class="w-11 h-11" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <h1 class="font-script text-4xl sm:text-5xl md:text-6xl text-deepRose font-bold mb-2">
+                I Am So, So Sorry
+            </h1>
+            <p class="text-roseGold text-sm sm:text-base font-semibold tracking-wide uppercase mb-6">
+                From the very bottom of my heart
+            </p>
+
+            <!-- Sincere Apology Message -->
+            <div class="space-y-4 text-rose-900/90 text-base sm:text-lg leading-relaxed max-w-lg mx-auto">
+                <p>
+                    I hate knowing that I hurt you or made you feel anything less than cherished. You mean the entire world to me, and seeing you upset breaks my heart.
+                </p>
+                <p>
+                    I messed up, and there are no excuses. I promise to listen better, be more thoughtful, and always treasure the love we share. You deserve the very best version of me every single day.
+                </p>
+            </div>
+
+            <!-- Interactive 'I am sorry' Counter & Dynamic Message Toast -->
+            <div class="mt-8 pt-6 border-t border-blush-200/70">
+                <p class="text-sm font-semibold text-roseGold mb-3">
+                    Tap a button below whenever you want to hear me say it again:
+                </p>
+
+                <!-- Prominent Pink and Reddish 'I am sorry' Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <button 
+                        onclick="triggerSorry(this, 'pink')" 
+                        class="btn-romantic bg-gradient-to-r from-pink-400 to-blush-500 text-white font-bold py-3.5 px-7 rounded-full text-base sm:text-lg flex items-center gap-2 cursor-pointer">
+                        <span>I am sorry</span>
+                        <span class="text-lg">💗</span>
+                    </button>
+
+                    <button 
+                        onclick="triggerSorry(this, 'red')" 
+                        class="btn-romantic bg-gradient-to-r from-rose-500 to-red-600 text-white font-bold py-3.5 px-7 rounded-full text-base sm:text-lg flex items-center gap-2 cursor-pointer">
+                        <span>I am really sorry</span>
+                        <span class="text-lg">❤️</span>
+                    </button>
+
+                    <button 
+                        onclick="triggerSorry(this, 'deep')" 
+                        class="btn-romantic bg-gradient-to-r from-blush-500 to-deepRose text-white font-bold py-3.5 px-7 rounded-full text-base sm:text-lg flex items-center gap-2 cursor-pointer">
+                        <span>I am so sorry</span>
+                        <span class="text-lg">🥺</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic cute message area -->
+                <div id="sorry-message-box" class="mt-5 min-h-[3.5rem] flex flex-col items-center justify-center">
+                    <p id="sorry-quote" class="text-deepRose font-medium italic text-sm sm:text-base transition-all duration-300 opacity-0">
+                        <!-- JS populates cute apology notes here -->
+                    </p>
+                    <p id="sorry-counter" class="text-xs font-semibold text-roseGold/80 mt-1">
+                        Sorrys sent: <span id="count-val" class="text-deepRose font-bold">0</span> times
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- "Will you forgive me?" Interactive Section -->
+        <section id="forgiveness-section" class="glass-card rounded-3xl p-6 sm:p-8 text-center">
+            <h2 class="font-script text-3xl sm:text-4xl text-deepRose font-bold mb-2">
+                Will you forgive me?
+            </h2>
+            <p class="text-rose-800/80 text-sm sm:text-base mb-6">
+                I promise lots of hugs, snacks, and making it up to you.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button 
+                    id="btn-forgive"
+                    onclick="forgiveMe()"
+                    class="btn-romantic w-full sm:w-auto bg-gradient-to-r from-rose-500 via-pink-500 to-red-500 text-white font-bold py-4 px-9 rounded-full text-lg shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Yes, I forgive you</span>
+                    <span>💖</span>
+                </button>
+
+                <button 
+                    id="btn-mad"
+                    onclick="stillMad()"
+                    class="w-full sm:w-auto bg-white hover:bg-blush-50 text-rose-700 border-2 border-blush-200 font-semibold py-3.5 px-7 rounded-full text-base transition-all duration-200 hover:border-blush-300 cursor-pointer">
+                    Still a little mad 😤
+                </button>
+            </div>
+
+            <!-- Playful Response Box when "Still a little mad" is clicked -->
+            <div id="mad-response" class="hidden mt-6 p-4 rounded-2xl bg-blush-50 border border-blush-200 text-rose-900 text-sm sm:text-base transition-all duration-300">
+                <p id="mad-text" class="font-medium"></p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-roseGold/80 text-xs sm:text-sm pb-4">
+            Made with all my love, just for you ❤️
+        </footer>
+    </main>
+
+    <!-- Celebratory Thank You Modal (Hidden by default) -->
+    <div id="thank-you-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-rose-950/40 backdrop-blur-sm">
+        <div class="glass-card bg-white rounded-3xl p-8 sm:p-10 max-w-md w-full text-center shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="modal-card">
+            <div class="text-6xl mb-4 animate-bounce">🥰</div>
+            <h3 class="font-script text-4xl sm:text-5xl text-deepRose font-bold mb-3">
+                Thank You So Much!
+            </h3>
+            <p class="text-rose-900 text-base sm:text-lg leading-relaxed mb-6">
+                You have the sweetest, biggest heart in the world. Thank you for forgiving me! I love you so much and I'm going to spend every day making you smile.
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 text-xs font-semibold text-blush-500 mb-6">
+                <span class="bg-blush-50 px-3 py-1.5 rounded-full border border-blush-200">🫂 Big Hug Pending</span>
+                <span class="bg-blush-50 px-3 py-1.5 rounded-full border border-blush-200">🍦 Ice Cream Date</span>
+                <span class="bg-blush-50 px-3 py-1.5 rounded-full border border-blush-200">💌 Infinite Love</span>
+            </div>
+            <button 
+                onclick="closeModal()"
+                class="btn-romantic bg-gradient-to-r from-pink-400 to-rose-500 text-white font-bold py-3 px-8 rounded-full cursor-pointer">
+                Close & Send a Hug 💞
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- State & Cute Messages ---
+        let sorryCount = 0;
+        let madClicks = 0;
+
+        const sorryQuotes = [
+            "You're the best thing that ever happened to me. I'm truly sorry. 💗",
+            "I would never want to be the reason you lose your smile. 😔❤️",
+            "My heart hurts when we're not okay. I am so sorry! 🥺",
+            "I promise to do better and love you even harder. 🌹",
+            "I miss your laugh already. Please forgive me? 💕",
+            "I'm sending you a thousand virtual hugs and apologies. 🫂",
+            "No one compares to you. I am sorry for letting you down. ✨",
+            "You deserve patience, kindness, and all the love in the world. 🌸"
+        ];
+
+        const madReasons = [
+            "That's totally fair, take all the time you need. Just know I'm right here ready to listen and make it right. 🥺",
+            "Okay, I deserve that! What if I also promise to buy your favorite food and give you the longest hug? 🍕🫂",
+            "I really hate seeing you mad, because your smile is my favorite thing ever. I am genuinely sorry! 💗",
+            "I won't stop trying until you're smiling again. You're worth every single effort! 🌹",
+            "Still a little mad? That's okay, I'll just keep saying I am sorry until you believe how much I mean it. ❤️"
+        ];
+
+        // --- Ambient Background Hearts ---
+        function createAmbientHearts() {
+            const container = document.getElementById('ambient-hearts');
+            const symbols = ['♥', '❤', '♡', '💕', '🌸'];
+            for (let i = 0; i < 16; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'bg-heart';
+                heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                heart.style.animationDuration = (Math.random() * 10 + 12) + 's';
+                heart.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // --- Interactive "I am sorry" Button Click Handler ---
+        function triggerSorry(button, theme) {
+            // Update counter
+            sorryCount++;
+            document.getElementById('count-val').innerText = sorryCount;
+
+            // Show random sweet quote
+            const quoteEl = document.getElementById('sorry-quote');
+            const randomQuote = sorryQuotes[Math.floor(Math.random() * sorryQuotes.length)];
+            quoteEl.style.opacity = '0';
+            setTimeout(() => {
+                quoteEl.innerText = `"${randomQuote}"`;
+                quoteEl.style.opacity = '1';
+            }, 150);
+
+            // Spawn burst of floating hearts from the clicked button
+            const rect = button.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            const heartSet = theme === 'pink' 
+                ? ['💗', '💖', '💓', '🌸'] 
+                : theme === 'red' 
+                ? ['❤️', '🌹', '❣️', '💘'] 
+                : ['🥺', '💕', '💞', '❤️'];
+
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerText = heartSet[Math.floor(Math.random() * heartSet.length)];
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+
+                // Random spread trajectory
+                const tx = (Math.random() - 0.5) * 180;
+                const ty = - (Math.random() * 160 + 80);
+                const rot = (Math.random() - 0.5) * 90;
+                heart.style.setProperty('--tx', `${tx}px`);
+                heart.style.setProperty('--ty', `${ty}px`);
+                heart.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1800);
+            }
+        }
+
+        // --- "Still a little mad" Playful Handler ---
+        function stillMad() {
+            const box = document.getElementById('mad-response');
+            const text = document.getElementById('mad-text');
+            const forgiveBtn = document.getElementById('btn-forgive');
+
+            box.classList.remove('hidden');
+            text.innerText = madReasons[madClicks % madReasons.length];
+            madClicks++;
+
+            // Gently nudge the "Yes, I forgive you" button to look even more inviting
+            const scale = Math.min(1 + madClicks * 0.04, 1.2);
+            forgiveBtn.style.transform = `scale(${scale})`;
+        }
+
+        // --- "Yes, I forgive you" Celebratory Handler ---
+        function forgiveMe() {
+            launchHeartConfetti();
+            const modal = document.getElementById('thank-you-modal');
+            const card = document.getElementById('modal-card');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Trigger smooth pop-in animation
+            requestAnimationFrame(() => {
+                card.classList.remove('scale-95', 'opacity-0');
+                card.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('thank-you-modal');
+            const card = document.getElementById('modal-card');
+            card.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 250);
+        }
+
+        // --- Heart Confetti Canvas Engine ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiPieces = [];
+        let animationFrameId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function launchHeartConfetti() {
+            const colors = ['#f43f69', '#fb6e8e', '#ff85a2', '#e11d48', '#fda4af', '#b76e79'];
+            confettiPieces = [];
+
+            for (let i = 0; i < 120; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: -Math.random() * canvas.height * 0.5 - 20,
+                    size: Math.random() * 14 + 10,
+                    speedY: Math.random() * 4 + 2.5,
+                    speedX: (Math.random() - 0.5) * 3,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.1,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    wobble: Math.random() * 10
+                });
+            }
+
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            animateConfetti();
+        }
+
+        function drawHeart(x, y, size, color, rotation) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(0, topCurveHeight);
+            ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+            ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.4, 0, size);
+            ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.4, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+            ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let active = false;
+
+            confettiPieces.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.y * 0.03 + p.wobble) * 1.2;
+                p.rotation += p.rotSpeed;
+
+                if (p.y < canvas.height + 50) {
+                    active = true;
+                    drawHeart(p.x, p.y, p.size, p.color, p.rotation);
+                }
+            });
+
+            if (active) {
+                animationFrameId = requestAnimationFrame(animateConfetti);
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // Initialize ambient hearts on page load
+        window.onload = function() {
+            createAmbientHearts();
+        };
+    </script>
+</body>
+</html>
